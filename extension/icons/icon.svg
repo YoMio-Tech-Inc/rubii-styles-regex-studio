@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1224"/>
+      <stop offset="55%" stop-color="#171738"/>
+      <stop offset="100%" stop-color="#271447"/>
+    </linearGradient>
+    <linearGradient id="rubiiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bgGrad)" stroke="url(#rubiiGrad)" stroke-width="5"/>
+  <!-- Inner glass studio frame -->
+  <rect x="22" y="26" width="84" height="76" rx="14" fill="#0f172a" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Top status bar chrome -->
+  <rect x="30" y="35" width="38" height="7" rx="3.5" fill="url(#accentBar)"/>
+  <circle cx="94" cy="38.5" r="4" fill="#22d3ee"/>
+  <!-- Code brackets & regex slash emblem -->
+  <path d="M44 58 L32 70 L44 82" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 58 L96 70 L84 82" fill="none" stroke="#c084fc" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M69 54 L59 86" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+  <!-- Sparkle -->
+  <path d="M98 18 L100.8 25.2 L108 28 L100.8 30.8 L98 38 L95.2 30.8 L88 28 L95.2 25.2 Z" fill="#38bdf8"/>
+</svg>

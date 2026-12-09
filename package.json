@@ -1,0 +1,62 @@
+{
+  "name": "rubii-styles-regex-studio",
+  "version": "1.0.0",
+  "description": "Zero-dependency Styles & Regex toolkit for Rubii AI interactive fiction: 5 original status bar templates, safe HTML/CSS sanitizer, and Rubii regex parser/validator/tester.",
+  "license": "MIT",
+  "author": "YoMio Tech Inc. <business@rubii.ai>",
+  "homepage": "https://rubii.ai/tools/status-bar-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YoMio-Tech-Inc/rubii-styles-regex-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YoMio-Tech-Inc/rubii-styles-regex-studio/issues"
+  },
+  "keywords": [
+    "rubii",
+    "rubii-ai",
+    "styles",
+    "regex",
+    "status-bar",
+    "interactive-fiction",
+    "roleplay",
+    "html-sanitizer",
+    "css-sanitizer",
+    "template"
+  ],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "bin": {
+    "rubii-styles-regex": "./dist/esm/cli.js"
+  },
+  "files": [
+    "dist/esm",
+    "dist/cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build:ts": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/build-dual.mjs",
+    "build": "npm run build:ts",
+    "build:extension": "npm run build:ts && node scripts/build-extension.mjs",
+    "test": "npm run build:ts && node --test test/*.test.mjs",
+    "lint:firefox": "npx --yes addons-linter dist/firefox.xpi"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

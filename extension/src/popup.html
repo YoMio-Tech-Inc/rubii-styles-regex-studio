@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rubii Styles &amp; Regex Studio</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img
+            src="../icons/icon-48.png"
+            alt="Rubii Styles & Regex Studio"
+            class="brand-icon"
+            width="28"
+            height="28"
+          />
+          <div class="brand-text">
+            <h1>Rubii Styles &amp; Regex Studio</h1>
+            <span class="brand-sub">Zero Permissions &middot; 100% Local Sandbox</span>
+          </div>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="Studio workspace">
+          <button type="button" class="tab-btn active" data-tab="studio" role="tab" aria-selected="true">
+            Studio Preview
+          </button>
+          <button type="button" class="tab-btn" data-tab="code" role="tab" aria-selected="false">
+            Code &amp; Copy
+          </button>
+          <button type="button" class="tab-btn" data-tab="regex" role="tab" aria-selected="false">
+            Regex Tester
+          </button>
+          <button type="button" class="tab-btn" data-tab="sanitizer" role="tab" aria-selected="false">
+            Sanitizer
+          </button>
+        </nav>
+
+        <a
+          class="web-link"
+          href="https://rubii.ai/tools/status-bar-studio?utm_source=extension&amp;utm_medium=browser_extension"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Web Studio &#8599;
+        </a>
+      </header>
+
+      <main class="workspace">
+        <!-- Template & Customizer Panel -->
+        <section class="panel-view active" id="panel-studio" data-panel="studio">
+          <div class="studio-grid">
+            <aside class="sidebar">
+              <div class="section-label">5 Original Status Bar Templates</div>
+              <div id="template-list" class="template-list" role="listbox" aria-label="Templates"></div>
+
+              <div class="section-label customizer-heading">
+                <span>Customize Template</span>
+                <button type="button" id="btn-reset" class="btn-ghost-sm">Reset</button>
+              </div>
+
+              <div class="form-grid">
+                <label class="field">
+                  <span>Accent Color</span>
+                  <div class="color-row">
+                    <input type="color" id="input-color" value="#38bdf8" aria-label="Accent color picker" />
+                    <input type="text" id="input-color-hex" value="#38bdf8" maxlength="7" aria-label="Accent hex color" />
+                  </div>
+                </label>
+
+                <label class="field">
+                  <span>Apply To</span>
+                  <select id="input-apply-to">
+                    <option value="character">Character (.rubii-message-character)</option>
+                    <option value="user">User (.rubii-message-user)</option>
+                    <option value="all">All Messages (Character + User)</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Header Title</span>
+                  <input type="text" id="input-title" placeholder="Card header title" />
+                </label>
+
+                <label class="field">
+                  <span>Header Badge</span>
+                  <input type="text" id="input-badge" placeholder="Location or status badge" />
+                </label>
+
+                <label class="field field-full">
+                  <span>Status Fields (one per line)</span>
+                  <textarea id="input-fields" rows="3" spellcheck="false"></textarea>
+                </label>
+              </div>
+            </aside>
+
+            <section class="preview-pane">
+              <div class="preview-header">
+                <div>
+                  <div class="preview-title-row">
+                    <h2 id="active-template-name">RPG Stats Panel</h2>
+                    <code id="active-template-tag" class="tag-pill">&lt;rpghud&gt;</code>
+                    <span id="active-template-local" class="local-pill">RPG 属性面板</span>
+                  </div>
+                  <p id="active-template-desc" class="preview-desc"></p>
+                </div>
+              </div>
+
+              <div class="audit-strip" id="audit-strip" aria-live="polite"></div>
+
+              <div class="preview-stage">
+                <div class="stage-chrome">
+                  <span class="stage-label">Live Rubii Message Sandbox</span>
+                  <code id="stage-role-class" class="role-badge">.rubii-message-character</code>
+                </div>
+                <div id="sandbox-host" class="sandbox-host"></div>
+              </div>
+
+              <div class="copy-bar">
+                <button type="button" class="btn-primary" data-copy="html">Copy HTML Template</button>
+                <button type="button" class="btn-secondary" data-copy="css">Copy Global CSS</button>
+                <button type="button" class="btn-secondary" data-copy="regex">Copy Regex JSON</button>
+                <button type="button" class="btn-secondary" data-copy="prompt">Copy AI Prompt</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- Code Inspector Panel -->
+        <section class="panel-view" id="panel-code" data-panel="code">
+          <div class="code-grid">
+            <article class="code-card">
+              <div class="code-card-head">
+                <div>
+                  <h3>HTML Template (<code>$1</code> slot)</h3>
+                  <span class="code-meta" id="code-tag-meta"></span>
+                </div>
+                <button type="button" class="btn-copy-sm" data-copy="html">Copy HTML</button>
+              </div>
+              <pre class="code-block" id="code-html"></pre>
+            </article>
+
+            <article class="code-card">
+              <div class="code-card-head">
+                <div>
+                  <h3>Scoped Global CSS</h3>
+                  <span class="code-meta">Safe message-scoped selectors</span>
+                </div>
+                <button type="button" class="btn-copy-sm" data-copy="css">Copy CSS</button>
+              </div>
+              <pre class="code-block" id="code-css"></pre>
+            </article>
+
+            <article class="code-card">
+              <div class="code-card-head">
+                <div>
+                  <h3>Rubii Regex Rules</h3>
+                  <span class="code-meta">/pattern/flags &middot; gimsu &middot; raw / displayed</span>
+                </div>
+                <button type="button" class="btn-copy-sm" data-copy="regex">Copy JSON</button>
+              </div>
+              <pre class="code-block" id="code-regex"></pre>
+            </article>
+
+            <article class="code-card">
+              <div class="code-card-head">
+                <div>
+                  <h3>Moment AI Formatting Prompt</h3>
+                  <span class="code-meta">Paste directly into Rubii Moment settings</span>
+                </div>
+                <button type="button" class="btn-copy-sm" data-copy="prompt">Copy Prompt</button>
+              </div>
+              <pre class="code-block" id="code-prompt"></pre>
+            </article>
+          </div>
+        </section>
+
+        <!-- Regex Tester Panel -->
+        <section class="panel-view" id="panel-regex" data-panel="regex">
+          <div class="tool-layout">
+            <div class="tool-card">
+              <div class="tool-head">
+                <h2>Rubii Regex Parser, Validator &amp; Tester</h2>
+                <div class="preset-loader">
+                  <label for="regex-preset-select">Load rule:</label>
+                  <select id="regex-preset-select"></select>
+                </div>
+              </div>
+
+              <div class="regex-form">
+                <label class="field field-wide">
+                  <span>Expression (<code>/pattern/flags</code>, flags subset of <code>gimsu</code>, max 65,536 chars)</span>
+                  <input type="text" id="regex-expr" spellcheck="false" />
+                </label>
+
+                <label class="field field-wide">
+                  <span>Replacement</span>
+                  <input type="text" id="regex-replacement" spellcheck="false" />
+                </label>
+
+                <label class="field">
+                  <span>Scope</span>
+                  <select id="regex-scope">
+                    <option value="displayed">displayed</option>
+                    <option value="raw">raw</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Apply To</span>
+                  <select id="regex-apply-to">
+                    <option value="all">all</option>
+                    <option value="character">character</option>
+                    <option value="user">user</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Simulated Role</span>
+                  <select id="regex-role">
+                    <option value="character">character</option>
+                    <option value="user">user</option>
+                  </select>
+                </label>
+              </div>
+
+              <div id="regex-status" class="status-banner"></div>
+
+              <div class="io-split">
+                <label class="field">
+                  <span>Sample Input</span>
+                  <textarea id="regex-input" rows="5" spellcheck="false"></textarea>
+                </label>
+
+                <div class="field">
+                  <div class="output-head">
+                    <span>Transformed Output</span>
+                    <span id="regex-match-count" class="match-pill">0 matches</span>
+                  </div>
+                  <pre id="regex-output" class="code-block output-box"></pre>
+                </div>
+              </div>
+
+              <div class="matches-section">
+                <div class="section-label">Captured Matches</div>
+                <div id="regex-matches" class="matches-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sanitizer Panel -->
+        <section class="panel-view" id="panel-sanitizer" data-panel="sanitizer">
+          <div class="tool-layout">
+            <div class="tool-card">
+              <div class="tool-head">
+                <h2>Safe HTML &amp; CSS Security Sanitizer</h2>
+                <div class="mode-switch">
+                  <button type="button" class="mode-btn active" data-san-mode="html">HTML Template</button>
+                  <button type="button" class="mode-btn" data-san-mode="css">Global CSS</button>
+                  <button type="button" class="btn-ghost-sm" id="btn-load-dirty-sample">Load Attack Sample</button>
+                </div>
+              </div>
+
+              <div id="sanitizer-status" class="status-banner"></div>
+
+              <div class="io-split">
+                <label class="field">
+                  <span>Input Snippet</span>
+                  <textarea id="sanitizer-input" rows="10" spellcheck="false"></textarea>
+                </label>
+
+                <div class="field">
+                  <div class="output-head">
+                    <span>Sanitized Safe Output</span>
+                    <button type="button" class="btn-copy-sm" id="btn-copy-sanitized">Copy Clean</button>
+                  </div>
+                  <pre id="sanitizer-output" class="code-block output-box"></pre>
+                </div>
+              </div>
+
+              <div class="matches-section">
+                <div class="section-label">Detected Security Findings</div>
+                <div id="sanitizer-issues" class="matches-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
